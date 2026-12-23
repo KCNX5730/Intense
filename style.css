@@ -1,0 +1,223 @@
+:root {
+  --bg: #07090f;
+  --surface: #111522;
+  --surface-hover: #1a2033;
+  --text: #eef1f7;
+  --muted: #8b95ad;
+  --accent: #00e5ff;
+  --accent-2: #ff2e93;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.hidden { display: none !important; }
+
+/* Install Wizard */
+.wizard {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 7, 12, 0.72);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  z-index: 50;
+  padding: 1rem;
+}
+
+.wizard-card {
+  max-width: 440px;
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid rgba(0, 229, 255, 0.35);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: 0 0 32px rgba(0, 229, 255, 0.14);
+}
+
+.wizard-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.wizard-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1px solid rgba(0, 229, 255, 0.4);
+  flex-shrink: 0;
+}
+
+.wizard-card h2 { margin-bottom: 0.25rem; }
+.wizard-card p { color: var(--muted); line-height: 1.45; }
+.ios-hint { color: var(--accent) !important; font-size: 0.9rem; margin-bottom: 1rem; }
+.wizard-actions { display: flex; gap: 0.75rem; justify-content: flex-end; margin-top: 1rem; }
+
+/* Buttons */
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  padding: 0.45rem 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+  background: transparent;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #07090f;
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.06);
+}
+.btn-ghost:hover { background: rgba(255, 255, 255, 0.12); }
+
+/* Layout */
+.topbar {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.brand-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.brand {
+  letter-spacing: 0.14em;
+  font-weight: 800;
+  font-size: 0.95rem;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 1rem;
+  padding: 1rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+@media (max-width: 900px) {
+  .app { grid-template-columns: 1fr; }
+}
+
+/* Player */
+.player-shell {
+  position: relative;
+  background: #000;
+  border-radius: var(--radius);
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.player-shell video {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.controls {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 0.75rem 1rem;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.player-shell:hover .controls,
+.player-shell.show-controls .controls { opacity: 1; }
+
+.controls-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.spacer { flex: 1; }
+#seek { width: 100%; accent-color: var(--accent); }
+#volume { width: 80px; accent-color: var(--accent); }
+select {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text);
+  border: none;
+  border-radius: 6px;
+  padding: 0.25rem;
+}
+
+/* Playlist */
+.playlist-panel {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-height: 75vh;
+}
+.playlist-header { display: flex; justify-content: space-between; align-items: center; }
+
+.add-form { display: flex; flex-direction: column; gap: 0.5rem; }
+.add-form input {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 0.45rem 0.65rem;
+}
+
+.playlist {
+  list-style: none;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.playlist li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0.65rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+}
+.playlist li:hover { background: var(--surface-hover); }
+.playlist li.active {
+  border-left: 3px solid var(--accent);
+  background: rgba(0, 229, 255, 0.1);
+}
